@@ -1,3 +1,11 @@
+# 2026-12-01 BINNING FROM THE INTERACTIVE TOOL, 6 TRUTH / 12 RECO (combined sample).
+#   reco edges  [0.31, 0.343, 0.379, 0.452, 0.519, 0.566, 0.614, 0.658, 0.692, 0.728, 0.766, 0.917, 1.2]   (12 reco bins)
+#   truth edges [0.31, 0.379, 0.519, 0.614, 0.692, 0.766, open]   (6 truth bins, each = 2 reco bins; last open bin = 0.766-0.917 and 0.917-1.2)
+#   Edges were placed with the interactive binning tool (see proton_binning_tool.html in fine_bins).
+#   f_diag per truth bin (signal categories 0,1,2, selected tree, ppfx_cv_weight): [0.968, 0.905, 0.836, 0.764, 0.692, 0.650]; worst 0.650 (>= 0.6 minimum met; the 0.70 criterion is NOT met by the last two: 0.692, 0.650).
+#   Flatten test of the 5 cm structure was run on the previous edges (max change 0.44%, stat 0.9-1.8%); NOT re-run on 0.658/0.692/0.728/0.766. Bin 0.31-0.343 untested (track length 2.3-3.3 cm).
+#   Previous version (truth edges ... 0.695, 0.762; worst 0.655) in toml_pp_6t12r_0762_backup_20261201.tgz; earlier ones in toml_pp_*_backup_20261201.tgz.
+#   Contained and exiting blocks, and truth_bin_edges in the myAnalysis TOMLs, were NOT changed.
 # leading_proton_momentum truth + smearing binning, COMBINED SAMPLE, re-derived 2026-11-09 with NO preselection on the
 # proton momentum (the range starts at 0.31 GeV/c, the lowest value in the selected sample).
 # COMBINED SAMPLE ONLY is the one used for the cross section. The contained and exiting blocks were not touched.
@@ -25,9 +33,9 @@
 [variables.reco_leading_primary_proton_momentum]
 key = "reco_leading_primary_proton_momentum"
 range = [0.31, 1.2]
-nbins = 14
+nbins = 12
 binning_scheme = 'custom_bins'
-custom_bins = [0.31, 0.3432, 0.3765, 0.4098, 0.4431, 0.4764, 0.5096, 0.5429, 0.5761, 0.6094, 0.6427, 0.676, 0.7092, 0.83, 1.2]
+custom_bins = [0.31, 0.343, 0.379, 0.452, 0.519, 0.566, 0.614, 0.658, 0.692, 0.728, 0.766, 0.917, 1.2]
 xlabel = 'Reco $p_p$ [GeV/c] (Contained + Exiting $\mu^\pm$)'
 xlabel_fontsize = 10
 
@@ -46,18 +54,18 @@ xlabel = 'True $p_p$ [GeV/c]'
 [variables.reco_leading_primary_proton_momentum_smearing]
 key = "reco_leading_primary_proton_momentum"
 range = [0.31, 10000000.0]
-nbins = 14
+nbins = 12
 binning_scheme = 'custom_bins'
-custom_bins = [0.31, 0.3432, 0.3765, 0.4098, 0.4431, 0.4764, 0.5096, 0.5429, 0.5761, 0.6094, 0.6427, 0.676, 0.7092, 0.83, 10000000.0]
+custom_bins = [0.31, 0.343, 0.379, 0.452, 0.519, 0.566, 0.614, 0.658, 0.692, 0.728, 0.766, 0.917, 10000000.0]
 xlabel = 'Reco $p_p$ [GeV/c] (Contained + Exiting $\mu^\pm$)'
 xlabel_fontsize = 10
 
 [variables.true_leading_primary_proton_momentum_smearing]
 key = "true_leading_primary_proton_momentum"
 range = [0.31, 10000000.0]
-nbins = 7
+nbins = 6
 binning_scheme = 'custom_bins'
-custom_bins = [0.31, 0.3765, 0.4431, 0.5096, 0.5761, 0.6427, 0.7092, 10000000.0]
+custom_bins = [0.31, 0.379, 0.519, 0.614, 0.692, 0.766, 10000000.0]
 xlabel = 'True $p_p$ [GeV/c] (Contained + Exiting $\mu^\pm$)'
 xlabel_fontsize = 10
 
@@ -171,9 +179,9 @@ mask = 'reco_leading_primary_muon_containment == 0'
 [variables.true_leading_primary_proton_momentum]
 key = "true_leading_primary_proton_momentum"
 range = [0.31, 1.2]
-nbins = 7
+nbins = 6
 binning_scheme = 'custom_bins'
-custom_bins = [0.31, 0.3765, 0.4431, 0.5096, 0.5761, 0.6427, 0.7092, 1.2]
+custom_bins = [0.31, 0.379, 0.519, 0.614, 0.692, 0.766, 1.2]
 xlabel = 'True $p_p$ [GeV/c] (Contained + Exiting $\mu^\pm$)'
 xlabel_fontsize = 10
 

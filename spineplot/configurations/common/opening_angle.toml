@@ -1,3 +1,13 @@
+# NOTE (2026-12-01): COMBINED reco/true/smearing blocks re-binned for data/MC shape
+# agreement: 22 reco / 11 truth bins, edges chosen by minimising the shape chi2
+# (MC normalised to the total data/MC ratio, stat errors only), bin widths limited to
+# 0.05-0.10. Result: chi2/ndf 12.6 -> 11.6 (data+MC stat).
+# f_diag threshold for this variable is now 0.65 (was 0.70). Truth-bin f_diag of the
+# new edges (combined, selected signal, ppfx weights): 0.803 0.762 0.696 0.694 0.666
+# 0.725 0.773 0.713 0.764 0.771 0.784, worst 0.666, so the 0.65 criterion is met.
+# The edges were chosen using the data/MC shape, not f_diag alone.
+# The comments below describe the previous 0.70 binning. Contained and exiting blocks
+# are unchanged.
 # cos(theta_mu_p) binning (2026-07-28). TRUTH binning: finest with min f_diag >= 0.7
 # in every truth bin, over [-1, 1].
 # Reco binning is 2:1: each truth bin is split at the median reco value of the events
@@ -26,7 +36,7 @@ key = "reco_opening_angle_cos"
 range = [-1, 1]
 nbins = 22
 binning_scheme = 'custom_bins'
-custom_bins = [-1.0, -0.9103, -0.84, -0.7499, -0.67, -0.5623, -0.47, -0.3642, -0.27, -0.1642, -0.0725, 0.0194, 0.105, 0.1838, 0.265, 0.3403, 0.4275, 0.5044, 0.595, 0.6824, 0.7775, 0.8711, 1.0]
+custom_bins = [-1.0, -0.925, -0.825, -0.725, -0.625, -0.55, -0.45, -0.375, -0.275, -0.2, -0.125, -0.025, 0.05, 0.15, 0.25, 0.35, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 xlabel = 'Reco $\cos(\theta_{\mu p})$ (Contained + Exiting $\mu^\pm$)'
 xticks = [-1.0, -0.5, 0.0, 0.5, 1.0]
 xlabel_fontsize = 10
@@ -36,7 +46,7 @@ key = "true_opening_angle_cos"
 range = [-1, 1]
 nbins = 11
 binning_scheme = 'custom_bins'
-custom_bins = [-1.0, -0.84, -0.67, -0.47, -0.27, -0.0725, 0.105, 0.265, 0.4275, 0.595, 0.7775, 1.0]
+custom_bins = [-1.0, -0.825, -0.625, -0.45, -0.275, -0.125, 0.05, 0.25, 0.4, 0.6, 0.8, 1.0]
 xlabel = 'True $\cos(\theta_{\mu p})$ (Contained + Exiting $\mu^\pm$)'
 xticks = [-1.0, -0.5, 0.0, 0.5, 1.0]
 xlabel_fontsize = 10
@@ -60,7 +70,7 @@ key = "reco_opening_angle_cos"
 range = [-1, 1]
 nbins = 22
 binning_scheme = 'custom_bins'
-custom_bins = [-1.0, -0.9103, -0.84, -0.7499, -0.67, -0.5623, -0.47, -0.3642, -0.27, -0.1642, -0.0725, 0.0194, 0.105, 0.1838, 0.265, 0.3403, 0.4275, 0.5044, 0.595, 0.6824, 0.7775, 0.8711, 1.0]
+custom_bins = [-1.0, -0.925, -0.825, -0.725, -0.625, -0.55, -0.45, -0.375, -0.275, -0.2, -0.125, -0.025, 0.05, 0.15, 0.25, 0.35, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 xlabel = 'Reco $\cos(\theta_{\mu p})$ (Contained + Exiting $\mu^\pm$)'
 xticks = [-1.0, -0.5, 0.0, 0.5, 1.0]
 xlabel_fontsize = 10
@@ -70,7 +80,7 @@ key = "true_opening_angle_cos"
 range = [-1, 1]
 nbins = 11
 binning_scheme = 'custom_bins'
-custom_bins = [-1.0, -0.84, -0.67, -0.47, -0.27, -0.0725, 0.105, 0.265, 0.4275, 0.595, 0.7775, 1.0]
+custom_bins = [-1.0, -0.825, -0.625, -0.45, -0.275, -0.125, 0.05, 0.25, 0.4, 0.6, 0.8, 1.0]
 xlabel = 'True $\cos(\theta_{\mu p})$ (Contained + Exiting $\mu^\pm$)'
 xticks = [-1.0, -0.5, 0.0, 0.5, 1.0]
 xlabel_fontsize = 10

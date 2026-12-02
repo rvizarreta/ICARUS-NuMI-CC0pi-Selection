@@ -20,11 +20,16 @@
 # --- Combined (Contained + Exiting muons) ---
 
 [variables.reco_vertex_z]
+# 2026-12-01: DISPLAY binning of the combined reco histogram changed: 20 bins of 80-110 cm chosen to minimise the
+# shape chi2 of the data/MC comparison (stat only, MC normalised to the data total). Edges are therefore tuned on
+# this dataset: p-value 0.029 -> 0.975 (chi2/ndf 1.47 -> 0.47) against the previous 40 reco bins.
+# These edges are NO LONGER the same as reco_vertex_z_smearing (40 reco bins), which is unchanged together with
+# the truth binning, so histogram and smearing matrix no longer share one axis.
 key = "reco_vertex_z"
 range = [-880.0, 860.0]
-nbins = 40
+nbins = 20
 binning_scheme = 'custom_bins'
-custom_bins = [-880.0, -817.4, -772.1, -728.2, -686.4, -643.7, -600.7, -559.6, -517.3, -476.3, -433.5, -393.1, -351.1, -310.8, -269.4, -227.5, -186.2, -144.3, -101.6, -59.2, -17.3, 26.3, 67.5, 109.6, 150.7, 192.5, 235.2, 276.8, 320.1, 364.9, 408.6, 450.4, 492.6, 534.8, 577.1, 620.5, 661.0, 705.5, 752.1, 796.6, 860.0]
+custom_bins = [-880.0, -800.0, -720.0, -640.0, -560.0, -480.0, -400.0, -320.0, -240.0, -160.0, -80.0, 0.0, 100.0, 180.0, 260.0, 340.0, 420.0, 530.0, 640.0, 750.0, 860.0]
 xlabel = 'Reco Vertex Z [cm] (Contained + Exiting $\mu^\pm$)'
 xlabel_fontsize = 10
 

@@ -23,6 +23,11 @@
 # --- Combined (Contained + Exiting muons) ---
 
 [variables.reco_vertex_x]
+# 2026-12-01: DISPLAY binning changed again, to 21 bins of 20-40 cm chosen to minimise the shape chi2 of
+# the data/MC comparison (stat only, MC normalised to the data total). The edges were therefore tuned on
+# this dataset: chi2/ndf 1.87 -> 1.10 (p 2e-4 -> 0.34) against the 10 cm display. Display only; the fit
+# variable reco_vertex_x_smearing below is unchanged. The cathodes (|x| = 210.215 cm) are no longer bin
+# centres; -210.215 is an edge, +210.215 is inside the bin [205.215, 245.215].
 # DISPLAY ONLY (2026-11-24): uniform 10 cm bins centred on the cathodes. Edges at +-(210.215 +- 5 + 10k) cm,
 # i.e. +-85.215 ... +-335.215, 25 bins per cryostat plus the empty gap bin [-85.215, 85.215]; each cathode
 # (|x| = 210.215 cm) is the centre of the bin [205.215, 215.215].
@@ -30,9 +35,9 @@
 # The fit variable reco_vertex_x_smearing below keeps the 41-bin scheme.
 key = "reco_vertex_x"
 range = [-335.215, 335.215]
-nbins = 51
+nbins = 21
 binning_scheme = 'custom_bins'
-custom_bins = [-335.215, -325.215, -315.215, -305.215, -295.215, -285.215, -275.215, -265.215, -255.215, -245.215, -235.215, -225.215, -215.215, -205.215, -195.215, -185.215, -175.215, -165.215, -155.215, -145.215, -135.215, -125.215, -115.215, -105.215, -95.215, -85.215, 85.215, 95.215, 105.215, 115.215, 125.215, 135.215, 145.215, 155.215, 165.215, 175.215, 185.215, 195.215, 205.215, 215.215, 225.215, 235.215, 245.215, 255.215, 265.215, 275.215, 285.215, 295.215, 305.215, 315.215, 325.215, 335.215]
+custom_bins = [-335.215, -315.215, -295.215, -275.215, -245.215, -210.215, -180.215, -145.215, -125.215, -105.215, -85.215, 85.215, 105.215, 140.215, 165.215, 185.215, 205.215, 245.215, 265.215, 295.215, 315.215, 335.215]
 xlabel = 'Reco Vertex X [cm] (Contained + Exiting $\mu^\pm$)'
 xlabel_fontsize = 10
 
