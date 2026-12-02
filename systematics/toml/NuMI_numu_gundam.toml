@@ -18,6 +18,7 @@ bins = [25, 0, 3000]
 [variations]
 keys = ['cv', 'var00', 'var01p','var01m', 'var02m','var02p', 'var03m', 'var03p', 'var04m','var04p', 'var05','var06','var07','var08','var09']
 #keys = ['full', 'var00', 'var01p','var01m', 'var02m','var02p', 'var03m', 'var03p', 'var04m','var04p', 'var05','var06','var07']
+keys = ['cv', 'var01p','var01m', 'var02m','var02p', 'var03m', 'var03p', 'var04m','var04p', 'var05','var06','var07','var08','var09']
 origin = 'events/'
 tree = 'selected'
 result_destination = 'detsys_results/'
@@ -25,6 +26,8 @@ variable = 'reco_leading_muon_ke'
 bins = [25, 0, 3000]
 nuniverses = 1000
 variable_length = false
+pot_override_keys = ['cv', 'var01p', 'var01m', 'var02p', 'var02m', 'var03p', 'var03m', 'var04p', 'var04m', 'var05', 'var06', 'var07', 'var08', 'var09']
+pot_override = [3.268964080664518e+20, 2.177393489197075e+20, 2.109961693016327e+20, 2.089502366678332e+20, 2.146904146627747e+20, 1.362680301821289e+20, 2.123722826697954e+20, 2.122939113063286e+20, 2.159145199417332e+20, 2.162811030648159e+20, 2.104380578726098e+20, 1.922854976729603e+20, 1.632116696073414e+20, 1.908296197838628e+20]
 
 [[tree]]
 origin = 'events/full/selected'
@@ -72,6 +75,24 @@ is_data = true
 [[tree]]
 origin = 'events/onbeam/sideband'
 destination = 'events/onbeam/'
+name = 'sideband'
+action = 'copy'
+gundam_store_syst = false
+is_nu = true
+is_data = true
+
+[[tree]]
+origin = 'events/onbeam_unblinded_full/selected'
+destination = 'events/onbeam_unblinded_full/'
+name = 'selected'
+action = 'copy'
+gundam_store_syst = false
+is_nu = true
+is_data = true
+
+[[tree]]
+origin = 'events/onbeam_unblinded_full/sideband'
+destination = 'events/onbeam_unblinded_full/'
 name = 'sideband'
 action = 'copy'
 gundam_store_syst = false
