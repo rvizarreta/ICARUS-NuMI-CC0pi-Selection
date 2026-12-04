@@ -134,6 +134,24 @@ action = 'copy'
 gundam_store_syst = false
 is_nu = false
 is_data = true
+
+[[tree]]
+origin = 'events/full/selected_nonmatched'
+destination = 'events/full/'
+name = 'selected_nonmatched'
+action = 'copy'
+gundam_store_syst = false
+is_nu = false
+is_data = true
+
+[[tree]]
+origin = 'events/full/sideband_nonmatched'
+destination = 'events/full/'
+name = 'sideband_nonmatched'
+action = 'copy'
+gundam_store_syst = false
+is_nu = false
+is_data = true
 #
 #[[sys]]
 #name = 'var00'
