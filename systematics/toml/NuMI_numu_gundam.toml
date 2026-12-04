@@ -117,6 +117,23 @@ gundam_store_syst = false
 is_nu = false
 is_data = true
 
+[[tree]]
+origin = 'events/rock/selected'
+destination = 'events/rock/'
+name = 'selected'
+action = 'copy'
+gundam_store_syst = false
+is_nu = false
+is_data = true
+
+[[tree]]
+origin = 'events/rock/sideband'
+destination = 'events/rock/'
+name = 'sideband'
+action = 'copy'
+gundam_store_syst = false
+is_nu = false
+is_data = true
 #
 #[[sys]]
 #name = 'var00'
